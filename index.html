@@ -362,9 +362,11 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
    ============================================================ */
 .equipe { background: var(--ivoire); color: var(--noir-2); }
 .equipe .kicker { color: var(--or-sombre); }
+/* MODIFIÉ : grille passée en flex centré pour 5 membres (3 + 2 sur desktop) */
 .equipe-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 .membre {
@@ -373,7 +375,27 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
   padding: 2.4rem 2rem;
   text-align: center;
   transition: transform .5s cubic-bezier(.2,.6,.2,1), box-shadow .5s;
+  flex: 1 1 270px;
+  max-width: 350px;
+  position: relative; /* NOUVEAU : pour positionner les badges */
 }
+/* NOUVEAU : badge doré au coin des cartes équipe */
+.badge {
+  position: absolute;
+  top: -12px; right: 14px;
+  background: linear-gradient(120deg, var(--or-sombre), var(--or), var(--or-clair));
+  color: var(--noir);
+  font-family: var(--sans);
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: .4rem .8rem;
+  border: none;
+  box-shadow: 0 6px 16px -6px rgba(138,109,45,.5);
+  transition: transform .4s;
+}
+.badge:hover { transform: rotate(-2deg) scale(1.06); }
 .membre:hover {
   transform: translateY(-8px);
   box-shadow: 0 24px 50px -24px rgba(90,70,20,.35);
@@ -393,6 +415,57 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
   color: var(--or-sombre); margin: .4rem 0 1.1rem;
 }
 .membre p { font-size: .88rem; color: #4a463c; font-style: italic; font-family: var(--serif); font-size: 1.02rem; }
+
+/* ============================================================
+   NOUVEAU : ORGANIGRAMME OFFICIEL
+   ============================================================ */
+.organigramme { margin-top: 5.5rem; text-align: center; }
+.organigramme h3 {
+  font-size: 1.8rem;
+  margin-bottom: 2.6rem;
+}
+.orga-niveau {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+}
+.orga-node {
+  background: #fdfaf3;
+  border: 1px solid var(--or);
+  padding: .9rem 1.8rem;
+  min-width: 190px;
+}
+.orga-nom {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--noir-2);
+}
+.orga-role {
+  font-size: .6rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--or-sombre);
+  margin-top: .2rem;
+}
+.orga-node--reine {
+  background: linear-gradient(150deg, #fdfaf3, #f3e8cd);
+  border-width: 2px;
+  box-shadow: 0 10px 28px -14px rgba(138,109,45,.5);
+}
+/* ligne verticale dorée entre les niveaux */
+.orga-ligne {
+  width: 1px; height: 30px;
+  margin: 0 auto;
+  background: linear-gradient(var(--or), var(--or-sombre));
+}
+.orga-note {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--or-sombre);
+  margin-top: 2.4rem;
+}
 
 /* ============================================================
    5. ENGAGEMENTS
@@ -860,6 +933,125 @@ footer {
         <p>« Passe l'aspirateur en chantant, couronne en plastique sur la tête. N'a pas le droit de finir sa chanson. »</p>
       </article>
 
+      <!-- NOUVEAU : carte Le Charo -->
+      <article class="membre reveal" style="--d:.45s">
+        <button class="badge" id="badge-chouchou" title="Cliquez à vos risques et périls">Chouchou de la Baronne</button>
+        <div class="membre-avatar">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Le Charo, directeur commercial avec lunettes de soleil, mallette dorée et raquette de badminton">
+            <circle cx="50" cy="50" r="48" fill="#1a1812"/>
+            <!-- visage -->
+            <circle cx="50" cy="44" r="19" fill="#efe8da"/>
+            <!-- coiffure impeccable de commercial -->
+            <path d="M31 40 q2 -17 19 -17 q17 0 19 17 l-4 -2 q-2 -11 -15 -11 q-13 0 -15 11 Z" fill="#3a362e"/>
+            <path d="M31 40 q10 -6 38 0 l0 -4 q-20 -8 -38 0 Z" fill="#3a362e"/>
+            <!-- lunettes de soleil -->
+            <rect x="36" y="42" width="11" height="7" rx="2" fill="#0d0c0a"/>
+            <rect x="53" y="42" width="11" height="7" rx="2" fill="#0d0c0a"/>
+            <path d="M47 45 h6 M36 44 l-4 -2 M64 44 l4 -2" stroke="#0d0c0a" stroke-width="1.6"/>
+            <path d="M38 44 l3 2" stroke="#C9A24B" stroke-width="1" opacity=".8"/>
+            <!-- sourire de vendeur -->
+            <path d="M44 56 q6 5 12 0" stroke="#8a6d2d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- mallette dorée -->
+            <rect x="18" y="66" width="22" height="16" rx="2" fill="#C9A24B" stroke="#8a6d2d"/>
+            <path d="M25 66 v-3 h8 v3" stroke="#8a6d2d" stroke-width="1.6" fill="none"/>
+            <rect x="27" y="71" width="4" height="3" fill="#8a6d2d"/>
+            <!-- raquette de badminton sous le bras -->
+            <g transform="rotate(30 72 66)">
+              <ellipse cx="72" cy="58" rx="7" ry="9" fill="none" stroke="#C9A24B" stroke-width="1.6"/>
+              <path d="M68 54 h8 M68 58 h8 M68 62 h8 M72 50 v16" stroke="#C9A24B" stroke-width=".6"/>
+              <path d="M72 67 v12" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- volant en approche du nez (tir involontaire) -->
+            <path d="M14 38 l5 3 -1 3 -5 -2 Z" fill="#efe8da"/>
+            <circle cx="19" cy="42" r="1.6" fill="#C9A24B"/>
+          </svg>
+        </div>
+        <h3>Le Charo</h3>
+        <p class="membre-titre">Directeur commercial &amp; Développeur officiel</p>
+        <p>« Recruté pour son sens des affaires. Parle couramment le langage des croquettes de luxe et des primes en bredele. Fan d'Apple, de GTA et de la Baronne, qui l'appelle “son chouchou”. Spécialiste des tirs de volant involontaires dans le nez. »</p>
+      </article>
+
+      <!-- NOUVEAU : carte La Capitaine Pirate -->
+      <article class="membre reveal" style="--d:.6s">
+        <span class="badge">Validée par Alba</span>
+        <div class="membre-avatar">
+          <svg viewBox="0 0 100 100" role="img" aria-label="La Capitaine Pirate, chapeau de pirate, bandeau, raquette de badminton à la place du crochet">
+            <circle cx="50" cy="50" r="48" fill="#1a1812"/>
+            <!-- visage -->
+            <circle cx="50" cy="50" r="19" fill="#efe8da"/>
+            <!-- cheveux -->
+            <path d="M32 54 q-2 -16 6 -20 l4 6 q-6 6 -5 14 Z" fill="#8a6d2d"/>
+            <path d="M68 54 q2 -16 -6 -20 l-4 6 q6 6 5 14 Z" fill="#8a6d2d"/>
+            <!-- chapeau de pirate -->
+            <path d="M26 38 q24 -18 48 0 q-6 -4 -10 -3 q-4 -12 -14 -12 q-10 0 -14 12 q-4 -1 -10 3 Z" fill="#0d0c0a" stroke="#C9A24B" stroke-width="1.4"/>
+            <!-- tête de mort... en patte de chat -->
+            <g fill="#C9A24B"><ellipse cx="50" cy="30" rx="2.6" ry="2.2"/><circle cx="46" cy="27" r="1.1"/><circle cx="49" cy="25.6" r="1.1"/><circle cx="52" cy="25.6" r="1.1"/><circle cx="54" cy="27" r="1.1"/></g>
+            <!-- bandeau sur l'œil -->
+            <path d="M33 44 l34 -6" stroke="#0d0c0a" stroke-width="2"/>
+            <ellipse cx="43" cy="48" rx="5" ry="4.4" fill="#0d0c0a"/>
+            <!-- œil valide, déterminé -->
+            <circle cx="58" cy="48" r="2.4" fill="#1a1812"/>
+            <path d="M54 44 q4 -2 8 0" stroke="#1a1812" stroke-width="1.4" fill="none"/>
+            <!-- sourire de conquérante -->
+            <path d="M44 60 q6 5 12 0" stroke="#8a6d2d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- raquette à la place du crochet -->
+            <g transform="rotate(-24 76 70)">
+              <path d="M76 84 v-12" stroke="#C9A24B" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="76" cy="62" rx="7.5" ry="10" fill="none" stroke="#C9A24B" stroke-width="1.8"/>
+              <path d="M71 57 h10 M71 62 h10 M71 67 h10 M76 52 v20" stroke="#C9A24B" stroke-width=".6"/>
+            </g>
+            <!-- casque de CRS posé à côté (précaution du mercredi) -->
+            <path d="M14 76 q0 -8 9 -8 q9 0 9 8 Z" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+            <path d="M12 76 h22" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>La Capitaine Pirate</h3>
+        <p class="membre-titre">Capitaine Pirate – Responsable de la sécurité et du bad-judo</p>
+        <p>« Revenue plus forte après une entorse légendaire. Gauchère redoutable, autrice du best-seller “La voix de la sagesse”. Reine des smashs imaginaires et des bredele maison. Porte un casque de CRS par précaution les mercredis soir. »</p>
+      </article>
+
+    </div>
+
+    <!-- NOUVEAU : organigramme officiel de la Maison -->
+    <div class="organigramme reveal">
+      <h3 class="gold-shine">Organigramme officiel</h3>
+
+      <div class="orga-niveau">
+        <div class="orga-node orga-node--reine">
+          <p class="orga-nom">👑 Alba, la Baronne</p>
+          <p class="orga-role">Autorité suprême</p>
+        </div>
+      </div>
+      <div class="orga-ligne"></div>
+
+      <div class="orga-niveau">
+        <div class="orga-node">
+          <p class="orga-nom">La Capitaine Pirate</p>
+          <p class="orga-role">Sécurité &amp; bad-judo</p>
+        </div>
+        <div class="orga-node">
+          <p class="orga-nom">Le Charo</p>
+          <p class="orga-role">Directeur commercial</p>
+        </div>
+      </div>
+      <div class="orga-ligne"></div>
+
+      <div class="orga-niveau">
+        <div class="orga-node">
+          <p class="orga-nom">Maurice</p>
+          <p class="orga-role">Employée de maison</p>
+        </div>
+      </div>
+      <div class="orga-ligne"></div>
+
+      <div class="orga-niveau">
+        <div class="orga-node">
+          <p class="orga-nom">Freddy</p>
+          <p class="orga-role">Gardien — (n'a pas le droit de remonter)</p>
+        </div>
+      </div>
+
+      <p class="orga-note">Système pyramidal assumé. Toute réclamation doit être déposée avec un sachet de croquettes.</p>
     </div>
   </div>
 </section>
@@ -923,6 +1115,29 @@ footer {
         <p>Chaque colis est projeté au sol dans les règles de l'art — enfin, dans certaines règles d'un certain art. Ceinture non homologuée. Ippon non garanti.</p>
       </article>
 
+      <!-- NOUVEAU : engagement Duo des gauchers -->
+      <article class="engagement reveal" style="--d:.45s">
+        <div class="engagement-icone">
+          <!-- deux raquettes croisées -->
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <g transform="rotate(40 22 22)">
+              <ellipse cx="22" cy="12" rx="6" ry="8" stroke="#C9A24B" stroke-width="1.5"/>
+              <path d="M18 8 h8 M18 12 h8 M18 16 h8 M22 4 v16" stroke="#C9A24B" stroke-width=".5"/>
+              <path d="M22 20 v18" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(-40 22 22)">
+              <ellipse cx="22" cy="12" rx="6" ry="8" stroke="#C9A24B" stroke-width="1.5"/>
+              <path d="M18 8 h8 M18 12 h8 M18 16 h8 M22 4 v16" stroke="#C9A24B" stroke-width=".5"/>
+              <path d="M22 20 v18" stroke="#C9A24B" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- volant au centre -->
+            <circle cx="22" cy="22" r="2" fill="#C9A24B"/>
+          </svg>
+        </div>
+        <h3>Duo des gauchers</h3>
+        <p>Notre équipe d'élite. Les adversaires tremblent, les volants aussi.</p>
+      </article>
+
     </div>
   </div>
 </section>
@@ -969,6 +1184,20 @@ footer {
           <div class="etoiles" aria-hidden="true">★★★★★</div>
           <blockquote>« Le service client m'a répondu au bout de trois semaines, d'une voix très, très calme. Je me suis senti apaisé rien qu'au téléphone. »</blockquote>
           <cite>— Pompon, Geispolsheim-Gare</cite>
+        </figure>
+
+        <!-- NOUVEAU : avis Le Charo -->
+        <figure class="slide">
+          <div class="etoiles" aria-hidden="true">★★★★★</div>
+          <blockquote>« Je suis payé en bredele. Meilleur contrat de ma carrière. »</blockquote>
+          <cite>— Le Charo, directeur commercial</cite>
+        </figure>
+
+        <!-- NOUVEAU : avis Freddy -->
+        <figure class="slide">
+          <div class="etoiles" aria-hidden="true">★☆☆☆☆</div>
+          <blockquote>« On m'a coupé pendant ma chanson. Encore. »</blockquote>
+          <cite>— Freddy, gardien</cite>
         </figure>
 
       </div>
@@ -1103,6 +1332,14 @@ footer {
         "Vous êtes désormais son employé. Prise de poste immédiate. Premier ordre : “Plus vite !”"
       );
     }
+  });
+
+  /* ---------- NOUVEAU : easter egg du badge « Chouchou de la Baronne » ---------- */
+  document.getElementById("badge-chouchou").addEventListener("click", function () {
+    ouvrirPopup(
+      "Aucun favoritisme",
+      "La Baronne nie toute forme de favoritisme."
+    );
   });
 
   /* ---------- Carrousel des avis ---------- */
